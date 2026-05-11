@@ -1,0 +1,67 @@
+/* You can add global styles to this file, and also import other style files */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --primary: #2c3e50;
+  --secondary: #3498db;
+  --accent: #e74c3c;
+  --success: #27ae60;
+  --bg-light: #f8f9fa;
+  --text-dark: #2c3e50;
+  --text-muted: #7f8c8d;
+  --card-shadow: 0 4px 20px rgba(0,0,0,0.08);
+  --border-radius: 12px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background-color: #f0f2f5;
+  color: var(--text-dark);
+}
+
+/* Buttons */
+.btn-primary {
+  background: var(--secondary) !important;
+  border-color: var(--secondary) !important;
+  border-radius: 8px !important;
+  font-weight: 500 !important;
+  transition: all 0.3s !important;
+  &:hover { transform: translateY(-2px); box-shadow: 0 5px 15px rgba(52,152,219,0.4) !important; }
+}
+
+.btn-danger {
+  border-radius: 8px !important;
+  transition: all 0.3s !important;
+}
+
+/* Cards */
+.card {
+  border: none !important;
+  border-radius: var(--border-radius) !important;
+  box-shadow: var(--card-shadow) !important;
+  transition: transform 0.3s, box-shadow 0.3s !important;
+  &:hover { transform: translateY(-5px); box-shadow: 0 8px 30px rgba(0,0,0,0.12) !important; }
+}
+
+/* Badge disponibilité */
+.badge-dispo {
+  background: #d4edda; color: #155724;
+  padding: 4px 10px; border-radius: 20px; font-size: 12px;
+}
+.badge-indispo {
+  background: #f8d7da; color: #721c24;
+  padding: 4px 10px; border-radius: 20px; font-size: 12px;
+}
+
+/* Page title */
+.page-title {
+  font-size: 2rem; font-weight: 700;
+  color: var(--primary); margin-bottom: 8px;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #f1f1f1; }
+::-webkit-scrollbar-thumb { background: var(--secondary); border-radius: 3px; }

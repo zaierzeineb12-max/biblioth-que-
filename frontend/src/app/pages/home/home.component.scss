@@ -1,0 +1,190 @@
+/* HERO */
+.hero {
+  background: linear-gradient(135deg, #2c3e50 0%, #3498db 100%);
+  min-height: 480px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+  padding: 80px 0 40px;
+
+  .hero-icon {
+    font-size: 4rem;
+    color: #f39c12;
+    margin-bottom: 20px;
+    animation: float 3s ease-in-out infinite;
+  }
+
+  h1 {
+    font-size: 3rem;
+    font-weight: 700;
+    color: white;
+    margin-bottom: 16px;
+    span { color: #f39c12; }
+  }
+
+  p {
+    color: rgba(255,255,255,0.85);
+    font-size: 1.1rem;
+    margin-bottom: 30px;
+    line-height: 1.8;
+  }
+
+  .hero-btns .btn {
+    border-radius: 50px;
+    padding: 12px 30px;
+    font-weight: 600;
+  }
+
+  .hero-wave {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    svg { display: block; width: 100%; height: 60px; }
+  }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+/* STATS */
+.stats-section {
+  margin-top: -20px;
+  margin-bottom: 50px;
+  position: relative;
+  z-index: 1;
+}
+
+.stat-card {
+  background: white;
+  border-radius: 16px;
+  padding: 24px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+  transition: transform 0.3s;
+  &:hover { transform: translateY(-5px); }
+
+  .stat-icon {
+    width: 60px; height: 60px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    color: white;
+    flex-shrink: 0;
+  }
+
+  .stat-info {
+    h2 { font-size: 2rem; font-weight: 700; color: #2c3e50; margin: 0; }
+    p { color: #7f8c8d; margin: 0; font-size: 0.9rem; }
+  }
+}
+
+/* SECTION HEADER */
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+  h2 { font-size: 1.6rem; font-weight: 700; color: #2c3e50; margin: 0; }
+}
+
+/* LIVRES SECTION */
+.livres-section { margin-bottom: 60px; }
+
+.livre-card {
+  background: white;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+  transition: transform 0.3s, box-shadow 0.3s;
+  height: 100%;
+  &:hover { transform: translateY(-8px); box-shadow: 0 12px 35px rgba(0,0,0,0.15); }
+
+  .livre-cover {
+    height: 200px;
+    position: relative;
+    overflow: hidden;
+
+    img { width: 100%; height: 100%; object-fit: cover; }
+
+    .cover-placeholder {
+      width: 100%; height: 100%;
+      background: linear-gradient(135deg, #3498db20, #2c3e5020);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4rem;
+      color: #3498db;
+    }
+
+    .cover-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    &:hover .cover-overlay { opacity: 1; }
+  }
+
+  .livre-info {
+    padding: 16px;
+    .categorie-badge {
+      background: #3498db15;
+      color: #3498db;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 20px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .titre {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #2c3e50;
+      margin: 10px 0 6px;
+      line-height: 1.4;
+    }
+    .auteur { color: #7f8c8d; font-size: 0.85rem; margin-bottom: 12px; }
+    .annee { color: #95a5a6; font-size: 0.8rem; }
+  }
+}
+
+/* CATEGORIES */
+.categories-section {
+  background: white;
+  padding: 50px 0;
+  margin-bottom: 0;
+}
+
+.cat-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 24px;
+  background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+  border-radius: 16px;
+  text-decoration: none;
+  color: #2c3e50;
+  font-weight: 600;
+  transition: all 0.3s;
+  border: 2px solid transparent;
+  i { font-size: 1.5rem; color: #3498db; }
+  &:hover {
+    border-color: #3498db;
+    background: #3498db10;
+    transform: translateY(-5px);
+    color: #3498db;
+  }
+}

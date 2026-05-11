@@ -1,0 +1,78 @@
+<div class="livres-page">
+  <!-- PAGE HEADER -->
+  <div class="page-header">
+    <div class="container">
+      <h1><i class="fas fa-book-open me-3"></i>Catalogue des Livres</h1>
+      <p>Découvrez toute notre collection</p>
+    </div>
+  </div>
+
+  <div class="container py-4">
+    <!-- FILTRES -->
+    <div class="filters-bar">
+      <div class="search-box">
+        <i class="fas fa-search"></i>
+        <input
+          type="text"
+          [(ngModel)]="search"
+          (input)="onSearch()"
+          placeholder="Rechercher un livre ou auteur..."
+          class="form-control">
+      </div>
+      <select [(ngModel)]="selectedCategorie" (change)="onFilter()" class="form-select cat-select">
+        <option value="">Toutes les catégories</option>
+        <option *ngFor="let cat of categories" [value]="cat._id">{{ cat.nom }}</option>
+      </select>
+      <button (click)="resetFilters()" class="btn btn-outline-secondary reset-btn">
+        <i class="fas fa-times me-1"></i>Réinitialiser
+      </button>
+    </div>
+
+    <!-- RÉSULTATS -->
+    <div class="results-info mb-3">
+      <span>{{ livres.length }} livre(s) trouvé(s)</span>
+    </div>
+
+    <!-- LOADING -->
+    <div *ngIf="loading" class="text-center py-5">
+      <div class="spinner-border text-primary" style="width:3rem;height:3rem"></div>
+      <p class="mt-3 text-muted">Chargement...</p>
+    </div>
+
+    <!-- LISTE -->
+    <div *ngIf="!loading" class="row g-4">
+      <div class="col-md-6 col-lg-4" *ngFor="let livre of livres">
+        <div class="livre-card">
+          <div class="livre-cover">
+            <img *ngIf="livre.image" [src]="livre.image" [alt]="livre.titre">
+            <div *ngIf="!livre.image" class="cover-placeholder">
+              <i class="fas fa-book"></i>
+            </div>
+            <span [class]="livre.disponible ? 'dispo-badge dispo' : 'dispo-badge indispo'">
+              {{ livre.disponible ? '✓ Disponible' : '✗ Indisponible' }}
+            </span>
+          </div>
+          <div class="livre-info">
+            <span class="cat-pill">{{ getCategorieNom(livre) }}</span>
+            <h5>{{ livre.titre }}</h5>
+            <p class="auteur"><i class="fas fa-user-edit me-1"></i>{{ livre.auteur }}</p>
+            <p *ngIf="livre.description" class="desc">{{ livre.description | slice:0:80 }}...</p>
+            <a [routerLink]="['/livres', livre._id]" class="btn btn-primary w-100 mt-2">
+              <i class="fas fa-eye me-2"></i>Voir les détails
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- EMPTY STATE -->
+      <div *ngIf="livres.length === 0" class="col-12 text-center py-5">
+        <div class="empty-state">
+          <i class="fas fa-search"></i>
+          <h4>Aucun livre trouvé</h4>
+          <p>Essayez avec d'autres mots-clés</p>
+          <button (click)="resetFilters()" class="btn btn-primary">Voir tout le catalogue</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

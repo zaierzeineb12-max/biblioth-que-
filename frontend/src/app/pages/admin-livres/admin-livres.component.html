@@ -1,0 +1,165 @@
+<div class="admin-page">
+  <!-- HEADER -->
+  <div class="admin-header">
+    <div class="container-fluid px-4">
+      <div class="d-flex justify-content-between align-items-center">
+        <div>
+          <a routerLink="/admin/dashboard" class="back-link">
+            <i class="fas fa-arrow-left me-2"></i>Dashboard
+          </a>
+          <h1><i class="fas fa-book me-3"></i>Gestion des Livres</h1>
+        </div>
+        <button (click)="openForm()" class="btn-add">
+          <i class="fas fa-plus me-2"></i>Ajouter un livre
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="container-fluid px-4 py-4">
+
+    <!-- MESSAGE -->
+    <div *ngIf="message" [class]="'alert-msg ' + messageType">
+      <i [class]="messageType === 'success' ? 'fas fa-check-circle' : 'fas fa-exclamation-circle'"></i>
+      {{ message }}
+    </div>
+
+    <!-- FORMULAIRE -->
+    <div *ngIf="showForm" class="form-card">
+      <div class="form-card-header">
+        <h4>
+          <i [class]="isEditing ? 'fas fa-edit' : 'fas fa-plus-circle'" class="me-2"></i>
+          {{ isEditing ? 'Modifier le livre' : 'Ajouter un nouveau livre' }}
+        </h4>
+        <button (click)="showForm = false" class="btn-close-form">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+
+      <form [formGroup]="livreForm" (ngSubmit)="submitForm()">
+        <div class="row g-3">
+          <div class="col-md-6">
+            <label>Titre <span class="required">*</span></label>
+            <input type="text" formControlName="titre" class="form-control"
+              placeholder="Ex: Le Petit Prince"
+              [class.is-invalid]="livreForm.get('titre')?.invalid && livreForm.get('titre')?.touched">
+            <div class="invalid-feedback">Titre obligatoire</div>
+          </div>
+          <div class="col-md-6">
+            <label>Auteur <span class="required">*</span></label>
+            <input type="text" formControlName="auteur" class="form-control"
+              placeholder="Ex: Antoine de Saint-Exupéry"
+              [class.is-invalid]="livreForm.get('auteur')?.invalid && livreForm.get('auteur')?.touched">
+            <div class="invalid-feedback">Auteur obligatoire</div>
+          </div>
+          <div class="col-md-6">
+            <label>Catégorie <span class="required">*</span></label>
+            <select formControlName="categorie" class="form-select"
+              [class.is-invalid]="livreForm.get('categorie')?.invalid && livreForm.get('categorie')?.touched">
+              <option value="">-- Choisir une catégorie --</option>
+              <option *ngFor="let cat of categories" [value]="cat._id">{{ cat.nom }}</option>
+            </select>
+            <div class="invalid-feedback">Catégorie obligatoire</div>
+          </div>
+          <div class="col-md-3">
+            <label>Année</label>
+            <input type="number" formControlName="annee" class="form-control" placeholder="2024">
+          </div>
+          <div class="col-md-3">
+            <label>Disponibilité</label>
+            <select formControlName="disponible" class="form-select">
+              <option [ngValue]="true">✓ Disponible</option>
+              <option [ngValue]="false">✗ Indisponible</option>
+            </select>
+          </div>
+          <div class="col-12">
+            <label>Description</label>
+            <textarea formControlName="description" class="form-control" rows="3"
+              placeholder="Description du livre..."></textarea>
+          </div>
+          <div class="col-12">
+            <label>URL de l'image (Photo)</label>
+            <input type="text" formControlName="image" class="form-control" placeholder="https://exemple.com/image.jpg">
+          </div>
+          <div class="col-12 d-flex gap-2 justify-content-end">
+            <button type="button" (click)="showForm = false" class="btn btn-outline-secondary">
+              Annuler
+            </button>
+            <button type="submit" class="btn-save" [disabled]="livreForm.invalid">
+              <i [class]="isEditing ? 'fas fa-save' : 'fas fa-plus'" class="me-2"></i>
+              {{ isEditing ? 'Enregistrer' : 'Ajouter' }}
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+
+    <!-- RECHERCHE -->
+    <div class="search-bar">
+      <i class="fas fa-search"></i>
+      <input type="text" [(ngModel)]="search" (input)="loadLivres()"
+        placeholder="Rechercher un livre..." class="form-control">
+    </div>
+
+    <!-- LOADING -->
+    <div *ngIf="loading" class="text-center py-5">
+      <div class="spinner-border text-primary"></div>
+    </div>
+
+    <!-- TABLE -->
+    <div *ngIf="!loading" class="table-card">
+      <div class="table-responsive">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Image</th>
+              <th>Titre</th>
+              <th>Auteur</th>
+              <th>Catégorie</th>
+              <th>Année</th>
+              <th>Statut</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let livre of livres; let i = index">
+              <td class="num">{{ i + 1 }}</td>
+              <td>
+                <img *ngIf="livre.image" [src]="livre.image" alt="livre" style="width: 40px; height: 50px; object-fit: cover; border-radius: 4px;">
+                <div *ngIf="!livre.image" style="width: 40px; height: 50px; background: #eee; display: flex; align-items: center; justify-content: center; border-radius: 4px;">
+                  <i class="fas fa-book text-muted"></i>
+                </div>
+              </td>
+              <td><strong>{{ livre.titre }}</strong></td>
+              <td class="text-muted">{{ livre.auteur }}</td>
+              <td><span class="cat-pill">{{ getCategorieNom(livre) }}</span></td>
+              <td class="text-muted">{{ livre.annee || '—' }}</td>
+              <td>
+                <span [class]="livre.disponible ? 'badge-dispo' : 'badge-indispo'">
+                  {{ livre.disponible ? '✓ Disponible' : '✗ Indisponible' }}
+                </span>
+              </td>
+              <td>
+                <div class="actions">
+                  <button (click)="editLivre(livre)" class="btn-edit">
+                    <i class="fas fa-edit"></i>
+                  </button>
+                  <button (click)="deleteLivre(livre._id, livre.titre)" class="btn-delete">
+                    <i class="fas fa-trash"></i>
+                  </button>
+                </div>
+              </td>
+            </tr>
+            <tr *ngIf="livres.length === 0">
+              <td colspan="8" class="text-center py-4 text-muted">
+                <i class="fas fa-book fa-2x mb-2 d-block"></i>
+                Aucun livre trouvé
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>

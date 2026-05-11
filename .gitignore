@@ -1,0 +1,12 @@
+# Node modules (backend & frontend)
+node_modules/
+dist/
+.env
+
+# Angular
+frontend/.angular/
+frontend/dist/
+
+# Logs
+*.log
+npm-debug.log*

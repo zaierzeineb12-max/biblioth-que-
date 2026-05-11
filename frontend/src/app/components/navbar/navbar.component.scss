@@ -1,0 +1,27 @@
+.navbar {
+  background: linear-gradient(135deg, #2c3e50 0%, #3498db 100%);
+  padding: 15px 0;
+  box-shadow: 0 2px 20px rgba(0,0,0,0.15);
+
+  .navbar-brand {
+    color: white !important;
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    i { color: #f39c12; }
+  }
+
+  .nav-link {
+    color: rgba(255,255,255,0.85) !important;
+    font-weight: 500;
+    padding: 8px 16px !important;
+    border-radius: 8px;
+    transition: all 0.3s;
+    &:hover, &.active {
+      color: white !important;
+      background: rgba(255,255,255,0.15);
+    }
+  }
+
+  .navbar-toggler { border-color: rgba(255,255,255,0.5); }
+}
